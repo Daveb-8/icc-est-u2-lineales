@@ -10,6 +10,76 @@ public class StackEjemplos {
         runEjemplo1();
         runEjemplo2();
         runEjemplo3();
+        runEjemplo4();
+    }
+
+    private void runEjemplo4() {
+        // (a+b) -> TRUE
+        // (a+b) -> FALSE
+        // [a+b) -> FALSE
+        // {(a) + (a+b)} -> TRUE
+        // [(a) (a+b}] -> FALSE
+        // ([a] + {a+b}) -> TRUE
+        // ([a + (a+b}) -> FALSE
+        char [] expresion = {'{' , '('  , ')' ,  '('  , ')' , '}' };
+        Stack<Character> pila = new Stack<>();
+
+        /** 
+         * utilizar un for para recorrer cada elemento de un arreglo, (de la expresion a comparar)
+         * for (tipo de dato arreglo nombre variable : arreglo que se quiere recorrer 
+         * instanciar un objeto clase Stack para almacenar solo losc aracteres de apertura y comparar con solo caracteres de salida
+         * PRIMER OPCION -> crear una arreglo a recorrer con cada caracter de la expresion que sea apertura o cerradura
+         * No se va a tener en cuenta caracteres fuera de ese rango ( si se lo hace, 
+         * pueden exister errores en la validacion  de si el Stack esta vacio o no)
+         * 
+        **/
+        for(char ch : expresion) {
+            
+            // condicional para buscar los simbolos de apertura dentro del arreglo de caracteres
+            // si coinciden,  agregarlos a la pila previamente creada
+            if (ch == '(' || ch == '[' || ch == '{' ) {
+                pila.push(ch);
+            }
+            char ultimo = pila.peek();
+
+            if ((ultimo == '(' && ch == ')'|| ultimo == '[' && ch == ']' || ultimo == '{' && ch == '}') ) {
+                pila.pop();
+            }
+        }   
+        if (pila.isEmpty()) {
+            System.out.println("Es correcto");
+        } else {
+            System.out.println("Es incorrecto");
+        }                     
+        
+        /**
+         *  SEGUNDA OPCION Y MAS EFICIENTE -> el dividr la expresion en caracteres se lo tiene que hacer manualmente. Sin emabrgo, 
+         * si se lo repreenta como String entonces dicho problema se resuelve.
+         * Pero en String, la expresion en si no es un arreglo. Entonces se utiliza el emtodo .toCharArray() para crear esa linea de texto 
+         * automaticamente en un arreglo de caracteres.
+         * Esto es mas util sobretodo cuando queremos incluir toda la expresion mas facilmente y 
+         * no solamente evaluar las aperturas o cierres pero todos los elementos de la expreison
+         * 
+         * 
+         * String expresion = "{(a)+(a+b)}";
+         * Stack<Character> pila = new Stack<>();
+         * for(char ch : expresion.toCharArray()) {
+         *      if (ch == '(' || ch == '[' || ch == '{' ) {
+                     pila.push(ch);
+            }
+            char ultimo = pila.peek();
+
+            if ((ultimo == '(' && ch == ')'|| ultimo == '[' && ch == ']' || ultimo == '{' && ch == '}') ) {
+                pila.pop();
+            }
+        }   
+        if (pila.isEmpty()) {
+            System.out.println("Es correcto");
+        } else {
+            System.out.println("Es incorrecto");
+        }                              
+         */
+        
     }
 
     private void runEjemplo3() {
