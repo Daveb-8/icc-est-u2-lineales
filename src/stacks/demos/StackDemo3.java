@@ -6,7 +6,7 @@ public class StackDemo3 {
 
     public int run() {
 
-        String expresion = "";
+        String expresion = "2453";
         if (expresion.isBlank()) {
             throw new IllegalArgumentException("Expresión vacía");
         }

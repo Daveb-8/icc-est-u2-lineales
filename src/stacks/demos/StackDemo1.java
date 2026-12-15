@@ -4,7 +4,7 @@ import java.util.Stack;
 
 public class StackDemo1 {
 
-    public  boolean run() {
+    public  void run() {
 
         String abiertos = "{[(";
         String cerrados = ")]}";
@@ -16,12 +16,15 @@ public class StackDemo1 {
             } else if (cerrados.indexOf(ch) >= 0) {
                 int tipo = cerrados.indexOf(ch);
                 if (pila.isEmpty() || pila.pop() != abiertos.charAt(tipo)) {
-                    return false;
+                    System.out.println("false");
                 }
             }
         } 
-        return pila.isEmpty();                         
-
+        if (pila.isEmpty()) {
+            System.out.println("Es correcto");
+        } else {
+            System.out.println("Es incorrecto");
+        }                   
     }
 
 }
