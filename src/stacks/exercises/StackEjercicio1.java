@@ -5,6 +5,8 @@ import java.util.Stack;
 public class StackEjercicio1 {
 
     public void run(int opcion, Integer valor) {
+        System.out.println("-------------------------------------");
+        System.out.println("Registro de numeros");
         Stack<Integer> pila = new Stack<>();
         if (opcion == 1) { // .peek para consultar sin retirar
             if (pila.isEmpty()) {
