@@ -8,12 +8,17 @@ public class StacksEjemplos {
 
     public StacksEjemplos() {
         runEjemplo1();
+        System.out.println("---------------------");
         runEjemplo2();
+        System.out.println("---------------------");
         runEjemplo3();
+        System.out.println("---------------------");
         runEjemplo4();
+        System.out.println("---------------------");
     }
 
     private void runEjemplo4() {
+        System.out.println("\nE4 -> Ejemplo Delimitadores");
         // (a+b) -> TRUE
         // (a+b) -> FALSE
         // [a+b) -> FALSE
