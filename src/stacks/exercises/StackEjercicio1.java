@@ -1,6 +1,7 @@
 package stacks.exercises;
 
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class StackEjercicio1 {
 
@@ -16,7 +17,7 @@ public class StackEjercicio1 {
     private int pop = 3;
     private int size = 4;
 
-    private Stack<Integer> pila = new Stack<>();
+    private Deque<Integer> pila = new ArrayDeque<>();
 
     public void run(int[] opcion, Integer[] valor) {
         System.out.println("-------------------------------------");
@@ -27,6 +28,7 @@ public class StackEjercicio1 {
         // Al ser StringBuilde mutable y n inmutable como String y tiene metodos para agregar expresiones sencillo
         StringBuilder salida = new StringBuilder();
         
+        //LOGICA DE PROCECSAMIENTO
         //for que recorra el arreglo de opciones y ejecute cada metodo segun la opcion(int) seleccionado
         for (int seleccion : opcion) {
             if (seleccion == peek) { // .peek para consultar sin retirar

@@ -32,6 +32,13 @@ public class StacksEjercicios {
         new StackEjercicio4().run();
         new StackEjercicio4().run();
 
+        new StackEjercicio6().run();
+        new StackEjercicio9().run();
+        new StackEjercicio10().run();
+        new StackEjercicio12().run();
+
+        
+
     }
 
 }

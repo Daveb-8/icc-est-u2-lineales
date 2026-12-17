@@ -1,6 +1,8 @@
 package stacks.exercises;
 
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Arrays;
+import java.util.Deque;
 
 public class StackEjercicio3 {
 
@@ -10,8 +12,9 @@ public class StackEjercicio3 {
 
     System.out.println("-------------------------------------");
     System.out.println("Extraccion de los ultimos k elementos");
-    Stack<Integer> pila = new Stack<>();
+    Deque<Integer> pila = new ArrayDeque<>();
 
+    //LOGICA DE PROCESAMIENTO
     // Agregar elementos a la pila
     for (int elemento : elementos) {
         pila.push(elemento);
@@ -20,6 +23,7 @@ public class StackEjercicio3 {
     // compara si k es positivo y si la pila no esta vacia
     if (k <= 0 || pila.isEmpty()) {
         int[] arreglo = new int[0];
+        System.out.println(Arrays.toString(arreglo));
         return arreglo;
     }
     /**
@@ -37,6 +41,7 @@ public class StackEjercicio3 {
         numRetirados[i] = pila.pop();
     }
 
+    System.out.println(Arrays.toString(numRetirados));
     return numRetirados;
 }
 

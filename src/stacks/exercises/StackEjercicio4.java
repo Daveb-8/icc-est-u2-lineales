@@ -44,7 +44,7 @@ public class StackEjercicio4 {
         try {
             pilaFija2.push(6);
         } catch (IllegalStateException e) {
-            
+
             // variable e que guarda el mensaje del primer Illegal
             //StateException que se lanza en el metodo push().
             System.out.println(e.getMessage());
@@ -70,7 +70,7 @@ public class StackEjercicio4 {
             pilaFija[contador] = valor;
             contador++;
         } else {
-            throw new IllegalStateException("Pila llena");
+            throw new IllegalStateException("Pila llena para push: " + valor);
         }
     }
 

@@ -1,6 +1,7 @@
 package stacks.exercises;
 
-import java.util.Stack;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 public class StackEjercicio6 {
 
@@ -12,18 +13,23 @@ public class StackEjercicio6 {
         System.out.println("-------------------------------------");
         escenarioVacia();
         System.out.println("-------------------------------------");
-        escenarioDuplicados();
+        escenarioValoresDuplicados();
     }
 
+    // LOGICA DE PROCESAMIENTO
+    public Deque<Integer> copiarPila(Deque<Integer> original) {
+        Deque<Integer> temporal = new ArrayDeque<>();
+        Deque<Integer> copia = new ArrayDeque<>();
 
-    public Stack<Integer> copiarPila(Stack<Integer> original) {
-        Stack<Integer> temporal = new Stack<>();
-        Stack<Integer> copia = new Stack<>();
-
+        // elimina y "mueve" cada uno de los elementos e la pila
+        // original hacia una pila temporal inviertiendo el orden
         while (!original.isEmpty()) {
             temporal.push(original.pop());
         }
 
+        // elimina y "mueve" cada uno de los elementos de la pila temporal
+        // hacia la pila original y la pila copia, restaurando el orden original
+        // por principio de los Stacks (LIFO)
         while (!temporal.isEmpty()) {
             int elemento = temporal.pop();
             original.push(elemento);
@@ -33,8 +39,9 @@ public class StackEjercicio6 {
         return copia;
     }
 
-    private Stack<Integer> crearPilaCon(int... elementos) {
-        Stack<Integer> pila = new Stack<>();
+    // metodo privado para que solo se lo llame dentro de la clase y no desde afuera
+    private Deque<Integer> crearPila(int[] elementos) {
+        Deque<Integer> pila = new ArrayDeque<>();
 
         for (int i = 0; i < elementos.length; i++) {
             pila.push(elementos[i]);
@@ -42,25 +49,32 @@ public class StackEjercicio6 {
 
         return pila;
     }
-
+    
+    // INSTRUCCIONES PARA CADA ESCENARIO
     private void escenario1() {
         System.out.println("Entrada: [1, 2, 3]");
-        Stack<Integer> original = crearPilaCon(1, 2, 3);
-        Stack<Integer> copia = copiarPila(original);
+        Deque<Integer> original = crearPila(new int[]{1, 2, 3});
+        Deque<Integer> copia = copiarPila(original);
+        imprimirResultado(original, copia);
     }
 
     private void escenarioVacia() {
         System.out.println("Entrada: []");
-        Stack<Integer> original = new Stack<>();
-        Stack<Integer> copia = copiarPila(original);
-    
+        Deque<Integer> original = new ArrayDeque<>();
+        Deque<Integer> copia = copiarPila(original);
+        imprimirResultado(original, copia);
     }
 
-    private void escenarioDuplicados() {
+    private void escenarioValoresDuplicados() {
         System.out.println("Entrada: [5, 5]");
-        Stack<Integer> original = crearPilaCon(5, 5);
-        Stack<Integer> copia = copiarPila(original);
-
+        Deque<Integer> original = crearPila(new int[]{5, 5});
+        Deque<Integer> copia = copiarPila(original);
+        imprimirResultado(original, copia);
     }
-    
+
+    private void imprimirResultado(Deque<Integer> original, Deque<Integer> copia) {
+
+        // el ToString de la clase ArrayDeque devuelve los elementos en el orden en que fueron agregados
+        System.out.println("Original: " + original + " y Copia: " + copia);
+    }
 }
