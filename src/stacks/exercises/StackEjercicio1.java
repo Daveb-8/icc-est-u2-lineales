@@ -4,41 +4,58 @@ import java.util.Stack;
 
 public class StackEjercicio1 {
 
-    public void run(int opcion, Integer valor) {
+    /** 
+     *  al crear un metdo con paramteros existe limitacion de un caso por metodo
+     *  se arregla utilizando arreglos para que en el mismo metodo run se pueda usar
+     * varias opciones.
+     * De igual manera, se agrega atributos que representen cada opcion de metodo 
+     *  (peek, pop, push) para que puedan ser usados en el mismo metodo run
+    **/ 
+    private int peek = 1;
+    private int push = 2;
+    private int pop = 3;
+    private int size = 4;
+
+    private Stack<Integer> pila = new Stack<>();
+
+    public void run(int[] opcion, Integer[] valor) {
         System.out.println("-------------------------------------");
         System.out.println("Registro de numeros");
-        Stack<Integer> pila = new Stack<>();
-        if (opcion == 1) { // .peek para consultar sin retirar
-            if (pila.isEmpty()) {
-                System.out.println("Pila vacia");              
-            } else  {
-                System.out.println(pila.peek());
+        int contador = 0;
+
+        //Instanciar objeto con StringBuilder para tener un solo texto de salida y no multiples lineas de salida
+        // Al ser StringBuilde mutable y n inmutable como String y tiene metodos para agregar expresiones sencillo
+        StringBuilder salida = new StringBuilder();
+        
+        //for que recorra el arreglo de opciones y ejecute cada metodo segun la opcion(int) seleccionado
+        for (int seleccion : opcion) {
+            if (seleccion == peek) { // .peek para consultar sin retirar
+                if (pila.isEmpty()) {
+                    salida.append("Pila vacia, ");              
+                } else  {
+                    salida.append(pila.peek()).append(", ");
+                }
             }
-        }
-        if (opcion==2) { // uso .push para insertar
-            pila.push(valor);
-        }
-
-        // uso de .pop para remover y mostrar valor removido
-        if (opcion ==3) { 
-            if (pila.isEmpty()) {
-                System.out.println("Pila vacia");              
-            } else  {
-                System.out.println(pila.pop());
+            if (seleccion == push) { // uso .push para insertar
+                pila.push(valor[contador]);
+                contador++;
             }
-        }
 
-        //Mostrar el tamanio del registro (stack)
-        System.out.println(pila.size());
-
+            // uso de .pop para remover y mostrar valor removido
+            if (seleccion == pop) { 
+                if (pila.isEmpty()) {
+                    salida.append("Pila vacia, ");              
+                } else  {
+                    salida.append(pila.pop()).append(", ");
+                }
+            }
+            if (seleccion == size) {
+                //Mostrar el tamanio del registro (stack)
+                salida.append(pila.size());
+            }
 
             
-      
-
-      
+        }
+        System.out.println(salida.toString());
     }
-
-    
-
-
 }

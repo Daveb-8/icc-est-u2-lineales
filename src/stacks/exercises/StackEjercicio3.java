@@ -4,9 +4,20 @@ import java.util.Stack;
 
 public class StackEjercicio3 {
 
-    // metodo que terone un arreglo y recibe como parametro
-    // una pila y el numero de eliminaciones
-    public int[] run(Stack<Integer> pila, int k) {
+    // metodo que retorna un arreglo y recibe como parametro un arreglo
+    // de los elementos agregar en la pila y el numero de eliminaciones (k)
+    public int[] run(int[] elementos, int k) {
+
+    System.out.println("-------------------------------------");
+    System.out.println("Extraccion de los ultimos k elementos");
+    Stack<Integer> pila = new Stack<>();
+
+    // Agregar elementos a la pila
+    for (int elemento : elementos) {
+        pila.push(elemento);
+    }
+    
+    // compara si k es positivo y si la pila no esta vacia
     if (k <= 0 || pila.isEmpty()) {
         int[] arreglo = new int[0];
         return arreglo;
